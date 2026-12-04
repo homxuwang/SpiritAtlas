@@ -1,0 +1,28 @@
+{
+  "name": "spiritatlas",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "pack:xhs": "npm run build && python3 -c \"import zipfile; from pathlib import Path; d=Path('dist'); o=Path('SpiritAtlas-xhs-minitool.zip'); o.unlink(missing_ok=True); z=zipfile.ZipFile(o,'w',zipfile.ZIP_DEFLATED,compresslevel=9); [z.write(f,f.relative_to(d).as_posix()) for f in sorted(d.rglob('*')) if f.is_file() and f.name!='.DS_Store' and f.suffix!='.map']; z.close()\" && python3 .skill/minitool-zip-builder/scripts/audit_artifact.py SpiritAtlas-xhs-minitool.zip",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
