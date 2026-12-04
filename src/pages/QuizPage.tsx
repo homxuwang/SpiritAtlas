@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconBack } from '../components/Icons';
 import type { QuizAnswerMap, ThemeConfig } from '../engine/types';
 import { platformBridge } from '../platform/bridge';
 
@@ -58,7 +59,8 @@ export function QuizPage({ theme, onExit, onComplete }: QuizPageProps) {
           className="nav-back-btn"
           onClick={handleBack}
         >
-          ← {step === 0 ? '返回首页' : '上一题'}
+          <IconBack size={15} />
+          <span>{step === 0 ? '返回首页' : '上一题'}</span>
         </button>
         <span className="nav-brand">{theme.name}</span>
       </header>

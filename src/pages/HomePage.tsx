@@ -1,3 +1,4 @@
+import { IconShare, IconSparkle } from '../components/Icons';
 import { buildShareContent } from '../config/share';
 import type { StoredThemeState, ThemeConfig } from '../engine/types';
 import { platformBridge } from '../platform/bridge';
@@ -43,7 +44,8 @@ export function HomePage({
           className="nav-pill-btn accent"
           onClick={handleShareMiniTool}
         >
-          分享好友
+          <IconShare size={14} />
+          <span>分享好友</span>
         </button>
       </header>
 
@@ -164,7 +166,8 @@ export function HomePage({
             onStartQuiz();
           }}
         >
-          开始测试 · 揭晓本命动物
+          <IconSparkle size={16} />
+          <span>开始测试 · 揭晓本命动物</span>
         </button>
 
         {lastProfile && (

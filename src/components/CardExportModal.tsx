@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconFriends, IconNote, IconSave } from './Icons';
 import { platformBridge } from '../platform/bridge';
 
 interface CardExportModalProps {
@@ -105,7 +106,8 @@ export function CardExportModal({
             onClick={handlePublishNote}
             disabled={busy !== null}
           >
-            {busy === 'note' ? '正在唤起小红书发布页…' : '一键发布小红书图文'}
+            <IconNote size={17} />
+            <span>{busy === 'note' ? '正在唤起小红书发布页…' : '一键发布小红书图文'}</span>
           </button>
 
           <div className="home-secondary-row">
@@ -116,7 +118,8 @@ export function CardExportModal({
               onClick={handleShareFriend}
               disabled={busy !== null}
             >
-              {busy === 'friend' ? '分享中…' : '发给好友'}
+              <IconFriends size={15} />
+              <span>{busy === 'friend' ? '分享中…' : '发给好友'}</span>
             </button>
 
             <button
@@ -126,7 +129,8 @@ export function CardExportModal({
               onClick={handleSave}
               disabled={busy !== null}
             >
-              {busy === 'save' ? '保存中…' : '保存到相册'}
+              <IconSave size={15} />
+              <span>{busy === 'save' ? '保存中…' : '保存到相册'}</span>
             </button>
           </div>
         </div>

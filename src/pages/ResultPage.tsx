@@ -1,6 +1,13 @@
 import { useCallback, useRef, useState } from 'react';
 import { AnimalAvatar } from '../components/AnimalAvatar';
 import { CardExportModal } from '../components/CardExportModal';
+import {
+  IconBack,
+  IconCard,
+  IconFriends,
+  IconNote,
+  IconShare,
+} from '../components/Icons';
 import { RarityBadge } from '../components/RarityBadge';
 import { ShareSheetModal } from '../components/ShareSheetModal';
 import { TraitBars } from '../components/TraitBars';
@@ -172,7 +179,8 @@ export function ResultPage({
             onGoHome();
           }}
         >
-          ← 首页
+          <IconBack size={15} />
+          <span>首页</span>
         </button>
         <button
           type="button"
@@ -183,7 +191,8 @@ export function ResultPage({
             setShareSheetOpen(true);
           }}
         >
-          一键分享
+          <IconShare size={14} />
+          <span>一键分享</span>
         </button>
       </header>
 
@@ -246,9 +255,12 @@ export function ResultPage({
           onClick={handlePublishNote}
           disabled={busyAction !== null}
         >
-          {busyAction === 'note'
-            ? '正在生成 3:4 图鉴卡并唤起发布页…'
-            : '一键发布小红书图文笔记'}
+          <IconNote size={18} />
+          <span>
+            {busyAction === 'note'
+              ? '正在生成 3:4 图鉴卡并唤起发布页…'
+              : '一键发布小红书图文笔记'}
+          </span>
         </button>
 
         <div className="home-secondary-row">
@@ -262,7 +274,8 @@ export function ResultPage({
             }}
             disabled={busyAction !== null}
           >
-            分享给小红书好友
+            <IconFriends size={15} />
+            <span>分享给小红书好友</span>
           </button>
 
           <button
@@ -272,7 +285,8 @@ export function ResultPage({
             onClick={handleOpenPreviewModal}
             disabled={busyAction !== null}
           >
-            {busyAction === 'preview' ? '绘制中…' : '预览 / 保存图鉴卡'}
+            <IconCard size={15} />
+            <span>{busyAction === 'preview' ? '绘制中…' : '预览 / 保存图鉴卡'}</span>
           </button>
         </div>
       </div>
