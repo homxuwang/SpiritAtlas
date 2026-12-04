@@ -258,7 +258,7 @@ export function ResultPage({
           <IconNote size={18} />
           <span>
             {busyAction === 'note'
-              ? '正在生成 3:4 图鉴卡并唤起发布页…'
+              ? '正在生成专属图鉴卡…'
               : '一键发布小红书图文笔记'}
           </span>
         </button>
@@ -286,7 +286,7 @@ export function ResultPage({
             disabled={busyAction !== null}
           >
             <IconCard size={15} />
-            <span>{busyAction === 'preview' ? '绘制中…' : '预览 / 保存图鉴卡'}</span>
+            <span>{busyAction === 'preview' ? '绘制中…' : '保存图鉴卡'}</span>
           </button>
         </div>
       </div>

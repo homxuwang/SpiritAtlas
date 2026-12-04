@@ -78,7 +78,7 @@ export function CardExportModal({
     >
       <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h2 className="modal-title">专属 3:4 小红书图鉴卡</h2>
+          <h2 className="modal-title">你的专属灵魂图鉴卡</h2>
           <button
             type="button"
             id="btn-close-export-modal"
@@ -95,7 +95,7 @@ export function CardExportModal({
         </div>
 
         <p className="export-hint">
-          小红书 App 内支持一键保存相册 · 1080×1440 黄金 3:4 竖屏
+          高清竖屏图鉴卡，发笔记或当壁纸都好看 ✨
         </p>
 
         <div className="result-cta-stack">
@@ -107,7 +107,7 @@ export function CardExportModal({
             disabled={busy !== null}
           >
             <IconNote size={17} />
-            <span>{busy === 'note' ? '正在唤起小红书发布页…' : '一键发布小红书图文'}</span>
+            <span>{busy === 'note' ? '正在打开笔记发布页…' : '一键发布小红书图文'}</span>
           </button>
 
           <div className="home-secondary-row">

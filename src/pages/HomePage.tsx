@@ -151,8 +151,8 @@ export function HomePage({
           <span className="home-stat-label">直觉速测</span>
         </div>
         <div className="home-stat-item">
-          <span className="home-stat-value">3:4</span>
-          <span className="home-stat-label">高清收藏卡</span>
+          <span className="home-stat-value">收藏卡</span>
+          <span className="home-stat-label">专属Q版档案</span>
         </div>
       </section>
 
@@ -186,7 +186,7 @@ export function HomePage({
       </section>
 
       <footer className="home-footer-note">
-        纯本地运算 · 无需联网 · 测试专属解锁
+        每一只灵魂小动物，都只为你专属解锁 ✨
       </footer>
     </main>
   );

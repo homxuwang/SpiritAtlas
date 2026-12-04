@@ -136,15 +136,15 @@ function mapShareErrorMessage(err: unknown): string {
   const e = err as XhsApiError | undefined;
   switch (e?.errCode) {
     case 15501:
-      return '图鉴卡图片解析失败，请稍后重试';
+      return '图鉴卡生成失败，请稍后重试';
     case 15502:
-      return '请在全屏小工具模式下点击分享给好友';
+      return '请展开全屏后再分享给好友哦';
     case 15503:
       return '今日分享次数已达上限，明天再来分享吧';
     case 10001:
-      return '分享参数异常，请重试';
+      return '分享遇到点小问题，请重试一下';
     default:
-      return '分享面板已关闭';
+      return '已取消分享';
   }
 }
 
@@ -271,22 +271,22 @@ export const platformBridge = {
         return {
           ok: false,
           via: 'xhs',
-          message: '请升级小红书 App 至 9.42 及以上版本，或长按图片保存',
+          message: '更新小红书后可一键存相册，当前可长按图片保存',
         };
       }
       try {
         const filePath = await resolveMediaPath(dataUrl);
         await miniTool.saveImageToPhotosAlbum({ filePath });
-        return { ok: true, via: 'xhs', message: '高清图鉴卡已保存到系统相册 ✨' };
+        return { ok: true, via: 'xhs', message: '专属图鉴卡已保存到相册 ✨' };
       } catch {
-        return { ok: false, via: 'xhs', message: '未获得相册权限，可长按图片手动保存' };
+        return { ok: false, via: 'xhs', message: '未开启相册权限，可长按图片手动保存' };
       }
     }
 
     return {
       ok: true,
       via: 'web-fallback',
-      message: '请长按上方 3:4 图鉴卡保存相册（小红书 App 内支持一键存相册）',
+      message: '长按上方图鉴卡即可保存到相册 ✨',
     };
   },
 
@@ -314,12 +314,12 @@ export const platformBridge = {
             image_resources: [{ url: mediaUrl }],
           },
         });
-        return { ok: true, via: 'xhs', message: '已唤起小红书图文发布页 ✨' };
+        return { ok: true, via: 'xhs', message: '正在打开笔记发布页 ✨' };
       } catch {
         return {
           ok: false,
           via: 'xhs',
-          message: '发布页已取消或暂不可用，可先保存图鉴卡再发布',
+          message: '已取消发布，也可先保存图鉴卡再发笔记',
         };
       }
     }
@@ -327,7 +327,7 @@ export const platformBridge = {
     return {
       ok: false,
       via: 'web-fallback',
-      message: '小红书 App 内将直接唤起图文发布页；当前可长按保存图鉴卡发布',
+      message: '长按保存上方图鉴卡，即可发笔记晒出你的灵魂动物 ✨',
     };
   },
 
@@ -343,7 +343,7 @@ export const platformBridge = {
     imageDataUrl?: string;
   }): Promise<BridgeActionResult> {
     if (shareInFlight) {
-      return { ok: false, via: 'xhs', message: '分享面板正在拉起，请稍候…' };
+      return { ok: false, via: 'xhs', message: '正在打开分享，请稍候…' };
     }
 
     const miniTool = getMiniTool();
@@ -353,7 +353,7 @@ export const platformBridge = {
         return {
           ok: false,
           via: 'xhs',
-          message: '请将小红书 App 更新至 9.53 及以上版本使用一键分享',
+          message: '更新小红书后即可一键分享给好友哦',
         };
       }
 
@@ -365,7 +365,7 @@ export const platformBridge = {
         } else {
           await miniTool.share({ type: 'card' });
         }
-        return { ok: true, via: 'xhs', message: '已拉起小红书好友分享面板 ✨' };
+        return { ok: true, via: 'xhs', message: '正在分享给好友 ✨' };
       } catch (err) {
         return { ok: false, via: 'xhs', message: mapShareErrorMessage(err) };
       } finally {
@@ -381,7 +381,7 @@ export const platformBridge = {
           text: options.text,
           ...(configuredUrl ? { url: configuredUrl } : {}),
         });
-        return { ok: true, via: 'web-share', message: '已调起系统分享 ✨' };
+        return { ok: true, via: 'web-share', message: '已打开分享 ✨' };
       } catch (err) {
         if ((err as Error)?.name === 'AbortError') {
           return { ok: false, via: 'web-share', message: '已取消分享' };
@@ -392,7 +392,7 @@ export const platformBridge = {
     return {
       ok: false,
       via: 'web-fallback',
-      message: '请在小红书 App 全屏小工具内点击一键分享给好友',
+      message: '在小红书内打开即可一键分享给好友哦 ✨',
     };
   },
 };

@@ -1,7 +1,6 @@
 import { AnimalAvatar } from './AnimalAvatar';
 import { RarityBadge } from './RarityBadge';
 import type { ResultProfile } from '../engine/types';
-import { platformBridge } from '../platform/bridge';
 
 interface ShareSheetModalProps {
   open: boolean;
@@ -27,8 +26,6 @@ export function ShareSheetModal({
   onSaveToAlbum,
 }: ShareSheetModalProps) {
   if (!open) return null;
-
-  const isXhs = platformBridge.isXiaohongshuContainer();
 
   return (
     <div
@@ -83,7 +80,7 @@ export function ShareSheetModal({
                 {busyAction === 'note' ? '正在准备图文笔记…' : '一键发布小红书图文笔记'}
               </span>
               <span className="share-action-desc">
-                自动带入 3:4 高清图鉴卡 + 标题与热门话题文案
+                自动带入专属图鉴卡与晒图文案
               </span>
             </span>
             <span className="share-action-arrow" aria-hidden="true">→</span>
@@ -99,10 +96,10 @@ export function ShareSheetModal({
             <span className="share-action-icon" aria-hidden="true">🖼️</span>
             <span className="share-action-body">
               <span className="share-action-name">
-                {busyAction === 'image' ? '正在拉起好友分享…' : '发结果图鉴卡给小红书好友'}
+                {busyAction === 'image' ? '正在准备分享…' : '发结果图鉴卡给小红书好友'}
               </span>
               <span className="share-action-desc">
-                站内私信直接发送你的 3:4 Q 版动物档案图
+                把你的 Q 版动物档案图发给好友看看
               </span>
             </span>
             <span className="share-action-arrow" aria-hidden="true">→</span>
@@ -118,10 +115,10 @@ export function ShareSheetModal({
             <span className="share-action-icon" aria-hidden="true">🎴</span>
             <span className="share-action-body">
               <span className="share-action-name">
-                {busyAction === 'card' ? '正在拉起小工具卡片…' : '分享小工具卡片邀请好友测'}
+                {busyAction === 'card' ? '正在准备分享…' : '邀请好友一起来测'}
               </span>
               <span className="share-action-desc">
-                好友点开卡片就能 30 秒测出 TA 的精神动物
+                好友点开就能 30 秒测出 TA 的精神动物
               </span>
             </span>
             <span className="share-action-arrow" aria-hidden="true">→</span>
@@ -137,21 +134,15 @@ export function ShareSheetModal({
             <span className="share-action-icon" aria-hidden="true">💾</span>
             <span className="share-action-body">
               <span className="share-action-name">
-                {busyAction === 'save' ? '正在保存图鉴卡…' : '保存 3:4 高清图鉴卡到相册'}
+                {busyAction === 'save' ? '正在保存图鉴卡…' : '保存高清图鉴卡到相册'}
               </span>
               <span className="share-action-desc">
-                1080×1440 竖屏高清 PNG，适合发笔记或当壁纸
+                高清竖屏图鉴卡，发笔记或当壁纸都好看
               </span>
             </span>
             <span className="share-action-arrow" aria-hidden="true">→</span>
           </button>
         </div>
-
-        <p className="share-env-tip">
-          {isXhs
-            ? '已连接小红书小工具原生能力（发布图文 / 好友分享 / 存相册）'
-            : '当前为网页预览模式 · 上线小红书小工具后将直接唤起原生发笔记与好友分享面板'}
-        </p>
       </div>
     </div>
   );
